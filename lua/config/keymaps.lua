@@ -27,3 +27,15 @@ vim.keymap.set("n", "<leader>ft", function()
     },
   })
 end, { desc = "Terminal (Root Dir) Right" })
+
+-- Disable Treesitter for the buffer
+vim.keymap.set("n", "<leader>ux", function()
+  if vim.b.xpm_raw then
+    vim.b.xpm_raw = false
+    vim.cmd("edit")
+  else
+    vim.b.xpm_raw = true
+    vim.opt_local.syntax = ""
+    pcall(vim.treesitter.stop)
+  end
+end, { desc = "Toggle raw view" })
