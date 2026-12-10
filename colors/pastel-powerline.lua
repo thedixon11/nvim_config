@@ -1,0 +1,1 @@
+require("pastel-powerline").load()
